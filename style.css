@@ -1,0 +1,18 @@
+:root{--bg:#0b1424;--card:#111d31;--ink:#e6e1d6;--mist:#a9b6c4;--amber:#e8c38a;--line:#1f2d45}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 "Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--amber);text-underline-offset:3px}
+.hero{min-height:min(58vh,520px);display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(11,20,36,.15) 0%,rgba(11,20,36,.55) 55%,var(--bg) 100%),url(hero.jpg) center 35%/cover no-repeat}
+.hero .in,.wrap{max-width:720px;margin:0 auto;padding:0 24px}
+.hero .in{width:100%;padding-bottom:28px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px;border-radius:15px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+h1{font-family:"AppleMyungjo","Nanum Myeongjo",serif;font-weight:400;font-size:34px;margin:0;letter-spacing:.5px}
+.tag{color:var(--mist);margin:6px 0 0}
+h2{font-family:"AppleMyungjo","Nanum Myeongjo",serif;font-weight:400;font-size:23px;margin:44px 0 10px;color:var(--amber)}
+h3{font-size:17px;margin:22px 0 4px}
+p,li{color:var(--ink)}.muted{color:var(--mist);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 22px 18px;margin:18px 0}
+nav{display:flex;gap:18px;margin:26px 0 0;font-size:15px}
+hr{border:0;border-top:1px solid var(--line);margin:48px 0 18px}
+footer{color:var(--mist);font-size:14px;padding:0 0 48px}
