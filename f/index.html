@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Quiet Stroll — 산책 엽서</title>
+<meta property="og:title" content="Quiet Stroll 산책 엽서">
+<meta property="og:description" content="같이 걷는 사람이 보낸 밤 산책 엽서예요.">
+<link rel="icon" href="../icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;background:radial-gradient(circle at 50% 0,#17202f,#0a111c 70%);color:#ede6d8;font:15px/1.7 "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;text-align:center}
+.card{box-sizing:border-box;width:100%;max-width:360px;border:1px solid #1f2d45;border-radius:26px;padding:34px 24px 26px;background:linear-gradient(#0d1424,#121d31 65%,#1b1a22)}
+h1,.big{font-family:"AppleMyungjo","Nanum Myeongjo",serif;font-weight:400;margin:0}
+h1{font-size:19px;color:#e9be85}
+.big{font-size:30px;margin-top:6px}
+svg{display:block;margin:26px auto 18px;filter:drop-shadow(0 0 22px rgba(233,190,133,.28))}
+.mist{color:#a9b6c4;margin:6px 0 0}
+ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:22px 0 0}
+li{border:1px solid rgba(233,190,133,.55);border-radius:99px;padding:3px 13px;color:#e9be85;font-size:13px}
+a.button{display:block;margin-top:14px;border-radius:99px;padding:14px;text-decoration:none;font-family:"AppleMyungjo","Nanum Myeongjo",serif;font-size:16px}
+a.open{background:#e9be85;color:#0a111c;margin-top:28px}
+a.walk{border:1px solid rgba(233,190,133,.35);color:#e9be85}
+footer{margin-top:22px;color:#7f8b99;font-size:12px;max-width:340px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1 id="from">산책 엽서</h1>
+  <p class="big" id="nights">Quiet Stroll</p>
+  <svg id="moon" width="132" height="132" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" fill="rgba(237,230,216,.09)"/>
+    <path id="lit" fill="#e9d3ac" transform="rotate(-24 50 50)"/>
+  </svg>
+  <p class="mist" id="journey"></p>
+  <p class="mist" id="meta"></p>
+  <ul id="badges"></ul>
+  <a class="button open" id="open" hidden>Quiet Stroll에서 열기</a>
+  <a class="button walk" id="walk" hidden>오늘 밤 같은 길 걷기</a>
+</main>
+<footer>엽서 내용은 링크의 # 뒤에만 담겨 있어 서버로 전송되거나 저장되지 않아요. 버튼은 Quiet Stroll이 설치된 iPhone에서 열려요.</footer>
+<script>
+"use strict";
+(function () {
+  var BADGES = {first:"첫 산책",night3:"세 번째 밤",night7:"일곱 번째 밤",night14:"열네 번째 밤",night30:"서른 번째 밤",night50:"쉰 번째 밤",run3:"사흘의 길",run7:"이레의 길",four:"네 곳의 밤",sound:"소리의 길",midnight:"자정의 산책",morning:"아침 산책",full10:"끝까지 열 번"};
+  var PLACES = {tokyo:"비 내리는 도쿄 골목",budapest:"다뉴브의 밤",beach:"달빛 바닷가",forest:"반딧불이 숲길",paris_terrace:"햇살 드는 파리 테라스",italy_piazza:"느긋한 이탈리아 광장",lisbon_street:"바닷바람 부는 리스본",sunny_forest:"아침 햇살 숲길",meadow_brook:"들판과 작은 시내",day_sea:"한낮의 잔잔한 바닷가"};
+  var KEY = /^[a-z0-9_]{1,32}$/;
+  var has = Object.prototype.hasOwnProperty;
+  function el(id) { return document.getElementById(id); }
+
+  function read(payload) {
+    if (!payload || payload.length > 2048 || !/^[A-Za-z0-9_-]+$/.test(payload)) return null;
+    try {
+      var b64 = payload.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bytes = Uint8Array.from(atob(b64), function (c) { return c.charCodeAt(0); });
+      var p = JSON.parse(new TextDecoder("utf-8", {fatal: true}).decode(bytes));
+      var int = function (v, max) { return Number.isInteger(v) && v >= 0 && v <= max; };
+      if (!p || p.v !== 1 || typeof p.i !== "string" || !/^[a-z0-9]{8,32}$/.test(p.i)) return null;
+      if (typeof p.n !== "string" || p.n.length > 64) return null;
+      if (!int(p.w, 100000) || !int(p.s, p.w)) return null;
+      if (!Array.isArray(p.b) || p.b.length > 3 || !p.b.every(function (b) { return typeof b === "string" && KEY.test(b); })) return null;
+      if (p.j != null && !(typeof p.j === "string" && KEY.test(p.j))) return null;
+      if (typeof p.d !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(p.d)) return null;
+      p.n = Array.from(p.n.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u2069\uFEFF]/g, "").trim()).slice(0, 12).join("");
+      return p;
+    } catch (e) { return null; }
+  }
+
+  function moon(nights) {
+    var f = nights <= 0 ? 0.1 : 0.14 + 0.86 * Math.min(nights, 30) / 30;
+    if (f >= 0.995) return "M50 17a33 33 0 1 1 0 66a33 33 0 1 1 0-66Z";
+    var half = (1 - 2 * f) * 33;
+    return "M50 17A33 33 0 0 1 50 83A" + Math.abs(half) + " 33 0 0 " + (half >= 0 ? 0 : 1) + " 50 17Z";
+  }
+
+  function show() {
+    var payload = location.hash.slice(1);
+    var p = read(payload);
+    el("badges").textContent = "";
+    el("open").hidden = el("walk").hidden = !p;
+    if (!p) {
+      el("from").textContent = "산책 엽서";
+      el("nights").textContent = "엽서를 읽지 못했어요";
+      el("journey").textContent = "링크가 잘리지 않았는지 확인해 주세요.";
+      el("meta").textContent = "";
+      el("lit").setAttribute("d", moon(0));
+      return;
+    }
+    el("from").textContent = (p.n || "같이 걷는 사람") + "님의 산책 엽서";
+    el("nights").textContent = p.w + "번째 밤";
+    if (p.w === 0) el("nights").textContent = "첫 밤을 기다리며";
+    el("lit").setAttribute("d", moon(p.w));
+    var place = p.j && has.call(PLACES, p.j) ? PLACES[p.j] : null;
+    el("journey").textContent = place ? place + " · 7분" : "7분 밤 산책";
+    var date = Number(p.d.slice(5, 7)) + "월 " + Number(p.d.slice(8)) + "일";
+    el("meta").textContent = (p.s > 1 ? p.s + "밤째 이어 걷는 중 · " : "") + date;
+    p.b.forEach(function (id) {
+      if (!has.call(BADGES, id)) return;
+      var li = document.createElement("li");
+      li.textContent = BADGES[id];
+      el("badges").appendChild(li);
+    });
+    el("open").href = "quietstroll://friend?d=" + payload;
+    el("walk").href = "quietstroll://walk?j=" + (p.j || "");
+    el("walk").hidden = !p.j;
+  }
+
+  addEventListener("hashchange", show);
+  show();
+})();
+</script>
+</body>
+</html>
