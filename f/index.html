@@ -8,8 +8,8 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Quiet Stroll — 산책 엽서</title>
-<meta property="og:title" content="Quiet Stroll 산책 엽서">
-<meta property="og:description" content="같이 걷는 사람이 보낸 밤 산책 엽서예요.">
+<meta property="og:title" content="Quiet Stroll · 산책 엽서 / A walk postcard">
+<meta property="og:description" content="같이 걷는 사람이 보낸 산책 엽서예요. A postcard from someone who walks.">
 <link rel="icon" href="../icon.png">
 <style>
 *{box-sizing:border-box}
@@ -41,14 +41,27 @@ footer{margin-top:22px;color:#7f8b99;font-size:12px;max-width:340px}
   <p class="mist" id="meta"></p>
   <ul id="badges"></ul>
   <a class="button open" id="open" hidden>Quiet Stroll에서 열기</a>
-  <a class="button walk" id="walk" hidden>오늘 밤 같은 길 걷기</a>
+  <a class="button walk" id="walk" hidden>같은 길 걷기</a>
 </main>
-<footer>엽서 내용은 링크의 # 뒤에만 담겨 있어 서버로 전송되거나 저장되지 않아요. 버튼은 Quiet Stroll이 설치된 iPhone에서 열려요.</footer>
+<footer id="foot">엽서 내용은 링크의 # 뒤에만 담겨 있어 서버로 전송되거나 저장되지 않아요. 버튼은 Quiet Stroll이 설치된 iPhone에서 열려요.</footer>
 <script>
 "use strict";
 (function () {
-  var BADGES = {first:"첫 산책",night3:"세 번째 밤",night7:"일곱 번째 밤",night14:"열네 번째 밤",night30:"서른 번째 밤",night50:"쉰 번째 밤",run3:"사흘의 길",run7:"이레의 길",four:"네 곳의 밤",sound:"소리의 길",midnight:"자정의 산책",morning:"아침 산책",full10:"끝까지 열 번"};
-  var PLACES = {tokyo:"비 내리는 도쿄 골목",budapest:"다뉴브의 밤",beach:"달빛 바닷가",forest:"반딧불이 숲길",paris_terrace:"햇살 드는 파리 테라스",italy_piazza:"느긋한 이탈리아 광장",lisbon_street:"바닷바람 부는 리스본",sunny_forest:"아침 햇살 숲길",meadow_brook:"들판과 작은 시내",day_sea:"한낮의 잔잔한 바닷가"};
+  var KO = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"])
+    .map(function (l) { return String(l).slice(0, 2).toLowerCase(); })
+    .filter(function (l) { return l === "ko" || l === "en"; })[0] === "ko";
+  function t(ko, en) { return KO ? ko : en; }
+  // [Korean, English]
+  var GRADE = {bronze:["동","Bronze"],silver:["은","Silver"],gold:["금","Gold"]};
+  var FAMILY = {days:["걸음의 훈장","Medal of Steps"],run:["꾸준함의 훈장","Medal of Constancy"],rest:["쉼의 훈장","Medal of Rest"],road:["길눈의 훈장","Medal of Pathfinding"]};
+  var BADGES = {first:["첫 산책","First walk"],night3:["세 번째 밤","Third night"],night7:["일곱 번째 밤","Seventh night"],night14:["열네 번째 밤","Fourteenth night"],night30:["서른 번째 밤","Thirtieth night"],night50:["쉰 번째 밤","Fiftieth night"],run3:["사흘의 길","Three days running"],run7:["이레의 길","Seven days running"],four:["네 곳의 풍경","Four landscapes"],sound:["소리의 길","Path of sound"],midnight:["자정의 산책","Midnight walk"],morning:["아침 산책","Morning walk"],full10:["끝까지 열 번","Ten to the end"],moods5:["다섯 가지 쉼","Five kinds of rest"],languages:["말소리가 있는 길","Roads with voices"],pause:["잠깐 멈춤","A small pause"]};
+  Object.keys(FAMILY).forEach(function (f) {
+    Object.keys(GRADE).forEach(function (g) {
+      BADGES[f + "_" + g] = [FAMILY[f][0] + " · " + GRADE[g][0], FAMILY[f][1] + " · " + GRADE[g][1]];
+    });
+  });
+  var PLACES = {tokyo:["비 내리는 도쿄 골목","Rainy Tokyo alley"],budapest:["다뉴브의 밤","Night on the Danube"],beach:["달빛 바닷가","Moonlit beach"],forest:["반딧불이 숲길","Firefly forest"],paris_terrace:["햇살 드는 파리 테라스","Sunlit Paris terrace"],italy_piazza:["느긋한 이탈리아 광장","Slow Italian piazza"],lisbon_street:["바닷바람 부는 리스본","Breezy Lisbon"],sunny_forest:["아침 햇살 숲길","Morning forest path"],meadow_brook:["들판과 작은 시내","Meadow and brook"],day_sea:["한낮의 잔잔한 바닷가","Calm midday shore"]};
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   var KEY = /^[a-z0-9_]{1,32}$/;
   var has = Object.prototype.hasOwnProperty;
   function el(id) { return document.getElementById(id); }
@@ -85,25 +98,25 @@ footer{margin-top:22px;color:#7f8b99;font-size:12px;max-width:340px}
     el("badges").textContent = "";
     el("open").hidden = el("walk").hidden = !p;
     if (!p) {
-      el("from").textContent = "산책 엽서";
-      el("nights").textContent = "엽서를 읽지 못했어요";
-      el("journey").textContent = "링크가 잘리지 않았는지 확인해 주세요.";
+      el("from").textContent = t("산책 엽서", "A walk postcard");
+      el("nights").textContent = t("엽서를 읽지 못했어요", "This card won\u2019t open");
+      el("journey").textContent = t("링크가 잘리지 않았는지 확인해 주세요.", "Part of the link may be missing.");
       el("meta").textContent = "";
       el("lit").setAttribute("d", moon(0));
       return;
     }
-    el("from").textContent = (p.n || "같이 걷는 사람") + "님의 산책 엽서";
-    el("nights").textContent = p.w + "번째 밤";
-    if (p.w === 0) el("nights").textContent = "첫 밤을 기다리며";
+    el("from").textContent = KO ? (p.n || "같이 걷는 사람") + "님의 산책 엽서" : "A walk postcard from " + (p.n || "a friend");
+    el("nights").textContent = KO ? p.w + "번째 밤" : p.w + (p.w === 1 ? " night walked" : " nights walked");
+    if (p.w === 0) el("nights").textContent = t("첫 밤을 기다리며", "Before the first night");
     el("lit").setAttribute("d", moon(p.w));
     var place = p.j && has.call(PLACES, p.j) ? PLACES[p.j] : null;
-    el("journey").textContent = place ? place + " · 7분" : "7분 밤 산책";
-    var date = Number(p.d.slice(5, 7)) + "월 " + Number(p.d.slice(8)) + "일";
-    el("meta").textContent = (p.s > 1 ? p.s + "밤째 이어 걷는 중 · " : "") + date;
+    el("journey").textContent = (place ? t(place[0], place[1]) : t("산책", "A walk")) + t(" · 7분", " · 7 min");
+    var date = KO ? Number(p.d.slice(5, 7)) + "월 " + Number(p.d.slice(8)) + "일" : (MONTHS[Number(p.d.slice(5, 7)) - 1] || "") + " " + Number(p.d.slice(8));
+    el("meta").textContent = (p.s > 1 ? t(p.s + "밤째 이어 걷는 중 · ", p.s + " nights in a row · ") : "") + date;
     p.b.forEach(function (id) {
       if (!has.call(BADGES, id)) return;
       var li = document.createElement("li");
-      li.textContent = BADGES[id];
+      li.textContent = t(BADGES[id][0], BADGES[id][1]);
       el("badges").appendChild(li);
     });
     el("open").href = "quietstroll://friend?d=" + payload;
@@ -111,6 +124,13 @@ footer{margin-top:22px;color:#7f8b99;font-size:12px;max-width:340px}
     el("walk").hidden = !p.j;
   }
 
+  if (!KO) {
+    document.documentElement.lang = "en";
+    document.title = "Quiet Stroll \u2014 A walk postcard";
+    el("open").textContent = "Open in Quiet Stroll";
+    el("walk").textContent = "Walk the same path";
+    el("foot").textContent = "This card lives only in the part of the link after #, so it is never sent to or stored on a server. The buttons open on an iPhone with Quiet Stroll installed.";
+  }
   addEventListener("hashchange", show);
   show();
 })();
