@@ -22,12 +22,14 @@
 <p>대표 훈장에 무드나 알림을 통한 산책 이력이 드러날 수 있습니다.</p>
 <p>받은 엽서는 「간직하기」를 누른 것만 이 기기에 저장되고, 길게 눌러 지울 수 있습니다.</p>
 <h3>회복 아티스트와 별점</h3>
-<p>아티스트로 등록하면 활동 이름, 한 줄 소개, 색, 약관에 동의한 시각을 저장합니다. 길을 올리면 소리 파일, 제목, 설명, 무드, 밝음·밤, 자막, 길이, 음악·말소리 감지 표시를 저장합니다.</p>
+<p>아티스트로 등록하면 활동 이름, 한 줄 소개, 색, 약관에 동의한 시각을 저장합니다. 길을 올리면 소리 파일, 제목, 설명, 무드, 밝음·밤, 자막, 길이를 저장합니다. 기기 안에서 소리 종류를 구분한 결과(종류와 시각)도 길과 함께 올려 승인 확인에 씁니다.</p>
 <p>별점을 매기면 길과 점수를, 신고하면 길과 이유를 저장합니다. 이 정보는 iCloud 계정마다 만들어지는 익명 식별값과 함께 저장됩니다. 이 앱은 Apple 계정의 이름이나 이메일을 받지 않습니다.</p>
 <p>저장하는 곳은 Apple의 iCloud 서버(CloudKit 공용 데이터베이스)입니다. 쓰는 목적은 길을 들려주고, 확인하고, 별점을 보여 주고, 신고를 처리하는 것뿐입니다.</p>
 <p>승인한 길의 소리, 글, 활동 이름은 다른 이용자 누구나 듣고 볼 수 있습니다. 평균 별점과 매긴 사람 수도 보입니다. 누가 몇 점을 줬는지는 앱에서 보여 주지 않습니다. 운영자는 확인과 신고 처리를 위해 올린 내용을 볼 수 있습니다.</p>
 <p>승인 전의 길은 앱에 보이지 않습니다. 다만 공용 데이터베이스에 있기 때문에 기술적으로는 다른 사람이 원본을 읽을 수 있습니다. 공개되면 안 되는 소리는 올리지 마세요.</p>
-<p>자막 초안과 소리 분석은 이 기기 안에서만 합니다. 소리나 글을 외부 AI에 보내지 않습니다. 「올리기」를 누르기 전에는 녹음이 기기를 떠나지 않습니다. 올리기 전에 녹음 파일의 위치·기기 정보 같은 부가 정보를 지웁니다. 임시로 담아 둔 녹음과 확인을 기다리는 녹음은 이 기기에도 남아 있다가, 길이 공개되거나 내려지면 지워집니다.</p>
+<p>자막 초안과 소리 분석은 이 기기 안에서만 합니다. 소리나 글을 외부 AI에 보내지 않습니다. 「올리기」를 누르기 전에는 녹음이 기기를 떠나지 않습니다. 올리기 전에 녹음 파일의 위치·기기 정보 같은 부가 정보를 지웁니다. 임시로 담아 둔 녹음과 확인을 기다리는 녹음은 이 기기에도 남아 있습니다. 공개되거나 내려진 길의 보관본은 「내 길」을 다음에 열 때 지워지고, 돌려보낸 길의 보관본은 고쳐서 다시 보낼 수 있게 남으며, 그 길을 지우거나 해지하면 지워집니다.</p>
+<p>녹음에 말이 들어 있으면 이 기기의 음성 인식으로 받아 적어 자막 초안에 쓸 수 있습니다. 받아 적은 글을 따로 올리지 않고, 자막에 담긴 글만 길과 함께 올립니다. 올리기 전에 고치거나 지울 수 있습니다.</p>
+<p>메일로 신고하면 보낸 메일 주소가 운영자에게 보입니다.</p>
 <p>길은 「내 길」에서 내릴 수 있습니다. 설정의 「회복 아티스트」에서 등록을 해지하면 올린 길과 내 별점·신고를 모두 삭제합니다. 별점과 신고만 남긴 사람도 같은 곳에서 지울 수 있습니다. 앱을 삭제해도 올린 것은 지워지지 않으니, 먼저 앱 안에서 삭제해 주세요.</p>
 <p>회복 아티스트 기능은 만 14세 이상만 쓸 수 있습니다.</p>
 <h3>백업과 옮기기</h3>
@@ -61,12 +63,14 @@
 <p>A main medal may reveal your moods or that you have walked from a reminder.</p>
 <p>A received postcard is stored on this device only if you press “Keep it”, and you can remove it with a long press.</p>
 <h3>Rest artists and ratings</h3>
-<p>When you register as a rest artist, we store your artist name, short bio, color and when you agreed to the terms. When you share a path, we store the audio file, title, description, mood, day or night, captions, length and whether music or speech was detected.</p>
+<p>When you register as a rest artist, we store your artist name, short bio, color and when you agreed to the terms. When you share a path, we store the audio file, title, description, mood, day or night, captions and length. The kinds of sound recognized on your device, with their times, are sent with the path and used to review it.</p>
 <p>When you rate, we store the path and your stars. When you report, we store the path and the reason. These are saved with an anonymous identifier tied to your iCloud account. The app does not receive your Apple account name or email.</p>
 <p>They are stored on Apple's iCloud servers (CloudKit public database). We use them only to play and review paths, show ratings and handle reports.</p>
 <p>Anyone using the app can hear an approved path and see its text and artist name, along with the average rating and number of ratings. The app never shows who gave which stars. The operator can see what's submitted in order to review it and handle reports.</p>
 <p>A path that isn't approved yet doesn't appear in the app. But because it sits in a public database, it can technically be read by others. Please don't share anything that must stay private.</p>
-<p>Caption drafts and sound analysis happen only on this device. No audio or text is sent to an outside AI. Your recording does not leave the device until you press “Share this path”. Before that, extra file details such as location and device information are removed. Drafts and recordings waiting for review also stay on this device until the path is published or taken down.</p>
+<p>Caption drafts and sound analysis happen only on this device. No audio or text is sent to an outside AI. Your recording does not leave the device until you press “Share this path”. Before that, extra file details such as location and device information are removed. Drafts and recordings waiting for review also stay on this device. The copy of a path that was published or taken down is deleted the next time you open “My paths”. The copy of a returned path stays so that you can fix and send it again, and is deleted when you delete that path or close your artist profile.</p>
+<p>If there is speech in a recording, speech recognition on this device may write it down for a caption draft. That transcript is not sent by itself; only the text in your captions is shared with the path, and you can change or remove it before sharing.</p>
+<p>If you report by email, the operator sees the address you send from.</p>
 <p>You can take a path down from “My paths”. Closing your artist profile under “Rest artist” in Settings deletes your paths, ratings and reports. If you only rated or reported, you can delete those in the same place. Deleting the app does not delete what you shared, so please delete it in the app first.</p>
 <p>Rest artist features are for people 14 and older.</p>
 <h3>Backups and moving your records</h3>
