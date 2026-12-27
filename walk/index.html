@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>시글라스: 눈 감고 걷는 7분</title>
+<meta name="description" content="오늘 밤, 비 내리는 도쿄 골목을 7분만 걸을래요? 앱을 받지 않아도 여기서 바로 걸어 볼 수 있어요.">
+<meta name="theme-color" content="#070d18"><meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:title" content="시글라스: 눈 감고 걷는 7분"><meta property="og:description" content="오늘 밤, 비 내리는 도쿄 골목을 7분만 걸을래요?">
+<meta property="og:url" content="https://tig3rpassion.github.io/quiet-stroll/walk/"><meta property="og:image" content="https://tig3rpassion.github.io/quiet-stroll/walk/a/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="f/batang.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="walk.css"></head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="path" role="group" aria-label="산책 중">
+  <p id="cap" aria-live="off"></p>
+  <div id="ctl"><button type="button" id="hold">잠깐 멈추기</button><button type="button" id="stop">그만 걷기</button></div>
+</div>
+<main>
+  <section id="hero">
+    <p class="mark">시글라스</p>
+    <div class="low">
+      <h1>오늘 밤,<br>비 내리는 도쿄 골목을<br>7분만 걸을래요?</h1>
+      <button type="button" id="go" class="lamp">눈 감고 걷기</button>
+      <p class="hint" id="hint">소리가 나요. 이어폰을 끼면 더 가까이 들려요.</p>
+      <a class="down" href="#apply">앱이 열리면 알려 주세요</a>
+    </div>
+  </section>
+  <section id="apply" tabindex="-1">
+    <div id="after" hidden>
+      <h2>걷고 나니 어때요?</h2>
+      <div class="chips"><button type="button" data-feel="sleepy">잠이 올 것 같아요</button><button type="button" data-feel="calm">편안해졌어요</button><button type="button" data-feel="unsure">잘 모르겠어요</button></div>
+      <p id="thanks" class="soft" role="status"></p>
+    </div>
+    <div id="intro"><h2>먼저 걸어 볼 분을 찾아요</h2>
+    <p>여기에는 도쿄 골목 하나만 열어 두었어요. 앱에는 파리 테라스와 아침 숲, 다뉴브의 밤까지 열 곳이 있어요. 지금 App Store 심사를 받고 있고, 무료예요.</p>
+    <p>메일을 남겨 주시면 앱이 열리는 날 알려 드릴게요. 그 전에 먼저 써 보는 자리가 생기면 그때도 보내 드려요.</p></div>
+    <div id="joined" hidden tabindex="-1"><h2>신청했어요</h2><p>앱이 열리는 날 메일로 알려 드릴게요. 그때까지 도쿄 골목은 여기 열어 둘게요.</p></div>
+    <div id="open" hidden><h2>앱이 열렸어요</h2><p>파리 테라스와 아침 숲, 다뉴브의 밤까지 열 곳을 걸을 수 있어요. 아이폰에서 무료예요.</p><p><a class="lamp" id="store" href="#">App Store에서 받기</a></p></div>
+    <form id="form" novalidate>
+      <label for="email">이메일</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" required aria-describedby="msg">
+      <fieldset><legend>쓰는 폰</legend>
+        <label class="pick"><input type="radio" name="device" value="iphone"><span>아이폰</span></label>
+        <label class="pick"><input type="radio" name="device" value="android"><span>안드로이드</span></label></fieldset>
+      <p id="droid" class="soft" hidden>안드로이드 앱은 아직 없어요. 만들게 되면 알려 드릴게요.</p>
+      <label class="tick"><input type="checkbox" id="age"><span>만 14세 이상이에요 (필수)</span></label>
+      <label class="tick"><input type="checkbox" id="ok"><span>출시와 체험 안내 메일을 받으려고 이메일을 남기는 데 동의해요 (필수)</span></label>
+      <p class="soft">받는 것: 이메일, 폰 종류, 들어온 경로, 동의한 시각, 이 방문의 임의 번호. 쓰는 곳: 출시·체험 안내 메일, 경로별 신청 수 세기. 안내를 보낸 뒤 30일 안에 지우고, 늦어도 2027년 6월 30일까지 모두 지워요. 동의하지 않아도 되고, 그러면 안내 메일만 못 받아요. 산책은 그대로 할 수 있어요. <a href="privacy.html">자세히 보기</a></p>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="lamp" id="send">신청하기</button>
+      <p id="msg" role="status"></p>
+    </form>
+    <footer><a href="privacy.html">개인정보 안내</a><a href="../">앱 지원</a><p>그림은 생성형 AI로 그린 뒤 손질했어요. 소리는 Freesound의 CC0 녹음을 섞어 만들었고, 일부는 다른 도시에서 녹음한 소리예요.</p></footer>
+  </section>
+</main>
+<audio id="au" preload="none" src="a/tokyo.m4a"></audio>
+<script src="config.js"></script><script src="walk.js"></script>
+</body></html>
