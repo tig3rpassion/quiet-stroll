@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>시글라스 예약</title>
+<meta name="description" content="눈 감고 걷는 7분 소리 산책. 앱이 열리면 메일로 알려 드릴게요.">
+<meta name="theme-color" content="#15191d"><meta name="color-scheme" content="dark">
+<meta property="og:type" content="website"><meta property="og:title" content="[곧 열림] 시글라스"><meta property="og:description" content="눈 감고 걷는 7분 소리 산책. 앱이 열리면 메일로 알려 드릴게요.">
+<meta property="og:url" content="https://tig3rpassion.github.io/quiet-stroll/reserve/"><meta property="og:image" content="https://tig3rpassion.github.io/quiet-stroll/reserve/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="reserve.css"></head>
+<body>
+<div id="wall" aria-hidden="true"></div>
+<main>
+  <p class="mark">시글라스</p>
+  <div class="low">
+    <h1 id="cap" tabindex="-1"><span>[곧 열림]</span></h1>
+    <p id="lead">눈 감고 걷는 7분 소리 산책이에요.
+앱이 열리면 메일로 알려 드릴게요.</p>
+    <form id="form" novalidate>
+      <label class="sr" for="email">이메일</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" maxlength="254" placeholder="이메일 주소" required aria-describedby="msg">
+      <div class="ends" role="group" aria-label="메일 뒷자리 넣기"><button type="button">@naver.com</button><button type="button">@gmail.com</button><button type="button">@icloud.com</button></div>
+      <fieldset id="phones" hidden><legend>쓰는 폰</legend>
+        <label class="pick"><input type="radio" name="device" value="iphone"><span>아이폰</span></label>
+        <label class="pick"><input type="radio" name="device" value="android"><span>안드로이드</span></label></fieldset>
+      <p id="droid" class="soft" hidden>안드로이드 앱은 아직 없어요. 만들게 되면 알려 드릴게요.</p>
+      <label class="tick"><input type="checkbox" id="ok"><span>만 14세 이상이고, 출시·체험 안내 메일을 받으려고 이메일을 남기는 데 동의해요</span></label>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="send">예약하기</button>
+      <p id="msg" role="status"></p>
+      <p class="soft">받는 것: 이메일, 폰 종류(자동으로 적혀요), 들어온 경로, 동의한 시각, 이 방문의 임의 번호. 쓰는 곳: 출시·체험 안내 메일, 경로별 신청 수 세기. 안내를 보낸 뒤 30일 안에, 늦어도 2027년 6월 30일까지 지워요. 동의하지 않아도 되고, 그러면 안내 메일만 못 받아요. <a href="../walk/privacy.html">자세히 보기</a></p>
+    </form>
+    <div id="after" hidden><a class="btn" id="next" href="../walk/">기다리는 동안 도쿄 골목 걷기</a><button type="button" class="plain" id="again">다른 주소로 다시 하기</button></div>
+    <noscript><p>예약하려면 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+  </div>
+</main>
+<script src="../walk/config.js"></script><script src="reserve.js"></script>
+</body></html>

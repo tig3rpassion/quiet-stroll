@@ -78,6 +78,7 @@ const f=$('form'),msg=$('msg'),t0=Date.now(),tell=(s,bad)=>{msg.textContent=s;ms
 if(platform==='ios'||platform==='android')f.device.value=platform==='ios'?'iphone':'android';
 const droid=()=>$('droid').hidden=f.device.value!=='android';droid();f.addEventListener('change',droid);
 if(SG.store){f.hidden=$('intro').hidden=true;$('open').hidden=false;$('store').href=SG.store;$('store').onclick=()=>log('store_click');document.querySelector('.down').textContent='App Store에서 받기'}
+else if(store(sessionStorage,'sg_joined')==='1'){f.hidden=$('intro').hidden=true;$('joined').hidden=false;document.querySelector('.down').hidden=true}
 let opened=false;f.addEventListener('focusin',()=>{if(!opened){opened=true;log('signup_open')}});
 f.addEventListener('submit',async e=>{e.preventDefault();const m=$('email'),v=m.value.trim();m.removeAttribute('aria-invalid');
  if(!/^[^@\s]+@[^@\s]+\.[^@\s.]{2,}$/.test(v)){m.setAttribute('aria-invalid','true');m.focus();return tell('이메일 주소를 다시 확인해 주세요.',1)}
